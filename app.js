@@ -119,10 +119,8 @@ for (const button of document.querySelectorAll('[data-buy]')) {
   });
 }
 const photos = [
-  '14-buc-da-kem', '01-deo-ao-dai', '02-can-canh-hai-tay', '11-can-co-tay', '03-lua-do',
-  '04-co-tay-ben-ma', '05-ven-toc-mat-khep', '06-mim-cuoi-ben-cua-so', '07-cam-vong-truoc-ong-kinh',
-  '08-ban-tra-dau-xuan', '09-go-nau', '10-doi-thuong-ao-det', '12-nghieng-ben-den', '13-treo-noi-that',
-  '15-treo-ben-rem',
+  '04-co-tay-ben-ma', '05-ven-toc-mat-khep', '14-buc-da-kem', '01-deo-ao-dai', '02-can-canh-hai-tay',
+  '11-can-co-tay', '03-lua-do', '08-ban-tra-dau-xuan', '09-go-nau',
 ];
 const mainPhoto = document.querySelector('#main-photo');
 const displayedPhoto = mainPhoto.querySelector('img');
