@@ -3,7 +3,7 @@
 const PRODUCT = 'Linh Mã Đón Phúc';
 const UNIT_PRICE = 388000;
 const MAX_QUANTITY = 99;
-// Set to an order API that returns JSON {"ok": true} after recording the order.
+// Set to the deployed order web app's /exec URL.
 const ORDER_ENDPOINT = '';
 const money = new Intl.NumberFormat('vi-VN', {style: 'currency', currency: 'VND'});
 const formatted = value => money.format(value).replace(/\s/g, '');
@@ -12,6 +12,8 @@ const popup = document.querySelector('#quick-buy');
 const photo = document.querySelector('#photo-dialog');
 const template = document.querySelector('#order-template');
 const formByLocation = new Map();
+const orderAttempts = new WeakMap();
+let orderInProgress = false;
 const sticky = document.querySelector('.sticky-buy');
 let quantity = 1;
 
@@ -29,6 +31,7 @@ function syncQuantity(value, editedInput) {
 async function submitOrder(event) {
   event.preventDefault();
   const form = event.currentTarget;
+  if (orderInProgress) return;
   const {fullName, phone, address, note, quantity: amount} = form.elements;
   const normalizedPhone = phone.value.replace(/[\s.()-]/g, '');
   phone.setCustomValidity(/^(?:0|\+84)[35789]\d{8}$/.test(normalizedPhone) ? '' : 'Vui lòng nhập số điện thoại di động Việt Nam hợp lệ.');
@@ -42,31 +45,50 @@ async function submitOrder(event) {
     status.focus();
     return;
   }
-  const button = form.querySelector('.submit');
-  button.disabled = true;
+  const source = new URL(location.href);
+  source.hash = '';
+  for (const key of [...source.searchParams.keys()]) {
+    if (!/^(utm_[a-z0-9_]+|fbclid|gclid|ttclid|campaign_id|ad_id|adset_id)$/i.test(key)) {
+      source.searchParams.delete(key);
+    }
+  }
+  const order = {
+    fullName: fullName.value.trim(),
+    phone: normalizedPhone,
+    address: address.value.trim(),
+    note: note?.value.trim() ?? '',
+    quantity: count,
+    sourceUrl: source.href,
+    formSource: form.closest('[data-form-host]').dataset.formHost,
+  };
+  const payloadKey = JSON.stringify(order);
+  let attempt = orderAttempts.get(form);
+  if (attempt?.key !== payloadKey) {
+    attempt = {key: payloadKey, id: crypto.randomUUID()};
+    orderAttempts.set(form, attempt);
+  }
+  orderInProgress = true;
+  for (const orderForm of formByLocation.values()) orderForm.querySelector('.submit').disabled = true;
   status.textContent = 'Đang gửi đơn hàng…';
   try {
     const response = await fetch(ORDER_ENDPOINT, {
       method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        product: PRODUCT,
-        fullName: fullName.value.trim(),
-        phone: normalizedPhone,
-        address: address.value.trim(),
-        note: note?.value.trim() ?? '',
-        quantity: count,
-        sourceUrl: location.href.split('#')[0],
-      }),
+      credentials: 'omit',
+      headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+      body: JSON.stringify({...order, requestId: attempt.id}),
+      signal: AbortSignal.timeout(15000),
     });
-    if (!response.ok || (await response.json()).ok !== true) throw Error('Order not recorded');
+    const result = await response.json();
+    if (!response.ok || result.ok !== true || result.code !== 'RECORDED') throw Error('Order not recorded');
+    orderAttempts.delete(form);
     form.reset();
     syncQuantity(1);
     status.textContent = 'An Nhiên đã nhận đơn. Bạn sẽ được liên hệ qua số điện thoại đã điền để xác nhận.';
   } catch {
-    status.textContent = 'Gửi đơn chưa thành công. Vui lòng thử lại.';
+    status.textContent = 'Chưa xác nhận được đơn hàng. Bạn có thể bấm gửi lại.';
   } finally {
-    button.disabled = false;
+    orderInProgress = false;
+    for (const orderForm of formByLocation.values()) orderForm.querySelector('.submit').disabled = false;
     status.focus();
   }
 }
