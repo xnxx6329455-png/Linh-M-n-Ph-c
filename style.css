@@ -52,13 +52,13 @@ nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:9px}
 .pulse{animation:pulse 2.8s ease-out infinite}
 @keyframes pulse{0%,55%,100%{box-shadow:0 0 0 0 #5b8d6800}20%{box-shadow:0 0 0 6px #74a38340}}
-#y-nghia,#chat-lieu,#dat-hang,#hoi-dap{scroll-margin-top:14px}
-.meaning-section,.faq-section{background:var(--soft);padding-block:clamp(42px,6vw,79px)}
+#y-nghia,#chat-lieu,#dat-hang,#chinh-sach{scroll-margin-top:14px}
+.meaning-section,.policies-section{background:var(--soft);padding-block:clamp(42px,6vw,79px)}
 .meaning-section h2{max-width:800px;margin:0 auto 26px;text-align:center}
 .meaning-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(25px,5vw,64px);align-items:center}
 .detail-photo{aspect-ratio:1.04;object-fit:cover;object-position:50% 49%;border-radius:12px}
 .meaning-copy article{padding:13px 0;border-top:1px solid var(--line)}
-.meaning-copy p,.order-intro>p:not(.section-label),.faq p{margin-top:7px;color:var(--muted)}
+.meaning-copy p,.order-intro>p:not(.section-label),.policies p{margin-top:7px;color:var(--muted)}
 .meaning-copy .btn{margin-top:10px}
 .story-intro{max-width:760px;margin:0 auto clamp(24px,5vw,44px)}
 .story-intro h2{margin-bottom:15px;text-align:left}
@@ -94,12 +94,13 @@ nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
 .total span{display:block;font-size:.86rem;color:var(--muted)}
 .total output{font-size:clamp(1.12rem,3vw,1.47rem);font-weight:700;font-variant-numeric:tabular-nums}
 .shipping,.form-status{font-size:.86rem;color:var(--muted);line-height:1.45}
+.payment-note{font-size:.9rem;font-weight:700;color:var(--green-deep);line-height:1.45}
+.hero-payment{margin-top:11px}
 .form-status:empty{display:none}
 .submit{width:100%}
-.faq{max-width:780px}
-.faq h2{margin-bottom:16px}
-.faq details{border-top:1px solid var(--line);padding-block:13px}
-.faq summary{font-weight:700;cursor:pointer}
+.policies{max-width:780px}
+.policies h2{margin-bottom:16px}
+.policies article{border-top:1px solid var(--line);padding-block:14px}
 footer{padding:22px 0}
 footer .wrap{display:flex;justify-content:space-between;align-items:center}
 dialog{position:fixed;background:var(--white);color:var(--ink);border:1px solid var(--line);padding:23px;width:min(530px,calc(100% - 24px));max-height:calc(100dvh - 24px);border-radius:12px;overscroll-behavior:contain}
