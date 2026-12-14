@@ -141,7 +141,8 @@ function openGallery() {
   photo.showModal();
 }
 
-for (const [index] of photos.slice(0, 5).entries()) {
+const visiblePhotoCount = Number(photoThumbnails.dataset.visibleCount) || 5;
+for (const [index] of photos.slice(0, visiblePhotoCount).entries()) {
   const button = document.createElement('button');
   button.type = 'button';
   button.setAttribute('aria-label', 'Chọn ảnh ' + (index + 1));

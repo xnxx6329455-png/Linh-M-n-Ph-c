@@ -9,10 +9,10 @@
 <link rel="preload" href="/assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/style.css?v=material-full-photo">
-<script id="product-config" type="application/json">{"name":"Bạch Trà Ánh Nguyệt","id":"bach-tra-anh-nguyet","unitPrice":499000,"photos":["vong-hoa-tra","deo-that-ao-xanh","khoe-moi-ao-xanh","hop-ao-xanh","long-ban-tay-ao-xanh","ven-moi-ao-xanh","cam-hai-ngon-ao-xanh","mat-hoa","khoa-bac","anh-cua-so"]}</script>
+<script id="product-config" type="application/json">{"name":"Bạch Trà Ánh Nguyệt","id":"bach-tra-anh-nguyet","unitPrice":499000,"photos":["ao-dai-ben-cua-so","deo-tay-ben-hop","cam-vong-hai-ngon","vong-trong-hop-nhung","hop-ben-cua-so","can-co-tay-ao-dai","vong-hoa-tra"]}</script>
 <script src="/order-config.js?v=1" defer></script>
-<script src="/shared-landing.js?v=1" defer></script>
-<link rel="stylesheet" href="theme.css?v=1">
+<script src="/shared-landing.js?v=album-7" defer></script>
+<link rel="stylesheet" href="theme.css?v=album-7">
 </head>
 <body id="dau-trang">
 <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -39,10 +39,10 @@
   <section class="hero wrap" aria-labelledby="product-title">
     <div class="product-media">
       <button id="main-photo" class="main-photo" type="button" aria-label="Phóng to ảnh sản phẩm">
-        <img src="assets/vong-hoa-tra.webp" alt="Toàn bộ vòng Bạch Trà Ánh Nguyệt với mặt phỉ thúy trắng sương và họa tiết hoa trà bạc" width="1200" height="1200" fetchpriority="high">
+        <img src="assets/ao-dai-ben-cua-so.webp" alt="Cô gái mặc áo dài trắng đeo vòng Bạch Trà Ánh Nguyệt bên cửa sổ" width="872" height="1550" fetchpriority="high">
       </button>
-      <div id="photo-thumbnails" class="thumbs" aria-label="Chọn ảnh sản phẩm"></div>
-      <button class="photo-count" type="button" id="view-all">Xem bộ 10 ảnh</button>
+      <div id="photo-thumbnails" class="thumbs" data-visible-count="7" aria-label="Chọn ảnh sản phẩm"></div>
+      <button class="photo-count" type="button" id="view-all">Xem bộ 7 ảnh</button>
     </div>
     <div class="hero-copy">
       <h1 id="product-title">Bạch Trà Ánh Nguyệt</h1>
@@ -66,7 +66,7 @@
         <p>Hoa trà nở từng lớp cánh, gợi vẻ đẹp của những điều được vun vén mỗi ngày. Mặt ngọc tròn gửi lời chúc bình an, hợp để tự thưởng hoặc tặng một người mình quý.</p>
       </div>
       <div class="meaning-grid">
-        <img class="detail-photo" src="assets/mat-hoa.webp" width="1402" height="1122" loading="lazy" alt="Cận họa tiết hoa trà bạc trên mặt ngọc tròn">
+        <img class="detail-photo" src="assets/can-co-tay-ao-dai.webp" width="1086" height="1448" loading="lazy" alt="Cận họa tiết hoa trà bạc trên mặt ngọc tròn">
         <div class="meaning-copy">
           <article class="icon-card"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg></span><div><h3>Khi muốn tặng người thương</h3><p>Bông trà bạc gửi một lời thương kín đáo. Có thể chọn vòng làm quà sinh nhật, kỷ niệm, hay đơn giản là tặng vì nhớ đến người ấy.</p></div></article>
           <article class="icon-card"><span class="icon-badge"><svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg></span><div><h3>Lời chúc bình an</h3><p>Mặt phỉ thúy tròn gợi sự trọn vẹn. Đeo trên tay như một lời nhắc nhỏ dành cho mình, mong ngày bận rộn vẫn có lúc thảnh thơi.</p></div></article>
@@ -91,7 +91,7 @@
       </dl>
       <a class="btn btn-soft pulse" href="#dat-hang">Xem cách đặt vòng</a>
     </div>
-    <img class="material-photo" src="assets/khoa-bac.webp" width="1402" height="1122" loading="lazy" alt="Vòng bạc Bạch Trà Ánh Nguyệt và phần khóa chỉnh độ dài">
+    <img class="material-photo" src="assets/vong-trong-hop-nhung.webp" width="1200" height="1200" loading="lazy" alt="Vòng bạc Bạch Trà Ánh Nguyệt và phần khóa chỉnh độ dài">
   </section>
 
   <section id="dat-hang" class="order-section wrap" aria-labelledby="order-title">
@@ -132,7 +132,7 @@
 </dialog>
 <dialog id="photo-dialog" aria-label="Ảnh sản phẩm">
   <button class="close" type="button" data-close aria-label="Đóng ảnh">×</button>
-  <img alt="" src="assets/vong-hoa-tra.webp">
+  <img alt="" src="assets/ao-dai-ben-cua-so.webp">
   <div class="photo-controls">
     <button type="button" data-photo-step="-1" aria-label="Ảnh trước">‹</button>
     <span id="photo-position" aria-live="polite"></span>

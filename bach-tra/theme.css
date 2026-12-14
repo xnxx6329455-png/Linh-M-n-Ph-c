@@ -16,7 +16,48 @@
   --red-deep: #214f65;
   --red-wash: #deedf5;
 }
-.main-photo img { object-fit: contain; object-position: center; }
+.main-photo {
+  aspect-ratio: 1.12;
+}
+.main-photo img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;
+}
+.main-photo img[src$="/ao-dai-ben-cua-so.webp"] {
+  object-position: center 13%;
+}
+.main-photo img[src$="/cam-vong-hai-ngon.webp"] {
+  object-fit: contain;
+}
+.main-photo img[src$="/hop-ben-cua-so.webp"] {
+  object-position: center 65%;
+}
+.thumbs {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.thumbs img {
+  aspect-ratio: 1;
+}
+.thumbs img[src$="/ao-dai-ben-cua-so.webp"] {
+  object-position: center 18%;
+}
+.thumbs img[src$="/cam-vong-hai-ngon.webp"] {
+  object-fit: contain;
+  background: var(--gold-wash);
+}
+.thumbs img[src$="/hop-ben-cua-so.webp"] {
+  object-position: center 65%;
+}
+.detail-photo {
+  object-position: center 51%;
+}
+@media (max-width: 650px) {
+  .main-photo { aspect-ratio: 4 / 5; }
+  .thumbs { gap: 4px; }
+}
 dialog::backdrop { background: #203645cf; }
 @keyframes pulse {
   0%, 55%, 100% { box-shadow: 0 0 0 0 transparent; }
