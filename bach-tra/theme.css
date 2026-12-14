@@ -1,0 +1,24 @@
+:root {
+  --paper: #f3f7fa;
+  --white: #ffffff;
+  --jade: #43768b;
+  --pale: #e4eff5;
+  --ink: #263d4a;
+  --muted: #4d6471;
+  --line: #d4e1e8;
+  --field-line: #a2b7c4;
+  --gold: #436f86;
+  --gold-deep: #315469;
+  --gold-line: #a4bfce;
+  --gold-wash: #e7f0f5;
+  --gold-hover: #d7e9f3;
+  --red: #30657e;
+  --red-deep: #214f65;
+  --red-wash: #deedf5;
+}
+.main-photo img { object-fit: contain; object-position: center; }
+dialog::backdrop { background: #203645cf; }
+@keyframes pulse {
+  0%, 55%, 100% { box-shadow: 0 0 0 0 transparent; }
+  20% { box-shadow: 0 0 0 6px #8fb6ca66; }
+}
