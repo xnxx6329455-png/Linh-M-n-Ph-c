@@ -9,6 +9,7 @@ const formatted = value => money.format(value).replace(/\s/g, '');
 const quantityOf = input => Math.min(MAX_QUANTITY, Math.max(1, Math.trunc(Number(input.value)) || 1));
 const popup = document.querySelector('#quick-buy');
 const photo = document.querySelector('#photo-dialog');
+const thankYou = document.querySelector('#order-thank-you');
 const template = document.querySelector('#order-template');
 const formByLocation = new Map();
 const orderAttempts = new WeakMap();
@@ -86,9 +87,17 @@ async function submitOrder(event) {
     status.textContent = 'An Nhiên đã nhận đơn. Bạn sẽ được liên hệ qua số điện thoại đã điền để xác nhận.';
   } catch {
     status.textContent = 'Chưa xác nhận được đơn hàng. Bạn có thể gửi lại hoặc gọi 0348983201.';
+    status.focus();
+    return;
   } finally {
     orderInProgress = false;
     for (const orderForm of formByLocation.values()) orderForm.querySelector('.submit').disabled = false;
+  }
+
+  if (thankYou) {
+    if (popup.open) popup.close();
+    thankYou.showModal();
+  } else {
     status.focus();
   }
 }
@@ -173,7 +182,7 @@ photo.addEventListener('keydown', event => {
   showEnlarged(zoomedPhoto + step);
 });
 
-for (const dialog of [popup, photo]) {
+for (const dialog of [popup, photo, thankYou].filter(Boolean)) {
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;

@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="/style.css?v=material-full-photo">
 <script id="product-config" type="application/json">{"name":"Bạch Trà Ánh Nguyệt","id":"bach-tra-anh-nguyet","unitPrice":499000,"photos":["vong-hoa-tra","deo-tay-ben-hop","vong-trong-hop-nhung","hop-ben-cua-so","can-co-tay-ao-dai"]}</script>
 <script src="/order-config.js?v=1" defer></script>
-<script src="/shared-landing.js?v=album-7" defer></script>
-<link rel="stylesheet" href="theme.css?v=album-bach-tra-5">
+<script src="/shared-landing.js?v=order-card" defer></script>
+<link rel="stylesheet" href="theme.css?v=order-card">
 </head>
 <body id="dau-trang">
 <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -138,6 +138,16 @@
     <span id="photo-position" aria-live="polite"></span>
     <button type="button" data-photo-step="1" aria-label="Ảnh tiếp theo">›</button>
   </div>
+</dialog>
+
+<dialog id="order-thank-you" aria-labelledby="thank-you-title" aria-describedby="thank-you-message">
+  <span class="thank-you-flower" aria-hidden="true"></span>
+  <h2 id="thank-you-title">Cảm ơn bạn đã tin chọn An Nhiên</h2>
+  <div id="thank-you-message">
+    <p>An Nhiên đã nhận đơn Bạch Trà Ánh Nguyệt và sẽ liên hệ qua số điện thoại bạn để lại để xác nhận.</p>
+    <p><strong>Dự kiến giao trong 2–3 ngày.</strong><br>Bạn nhận hàng, kiểm tra rồi mới thanh toán nhé.</p>
+  </div>
+  <button class="btn btn-primary" type="button" data-close autofocus>Đóng thiệp</button>
 </dialog>
 
 <template id="order-template">

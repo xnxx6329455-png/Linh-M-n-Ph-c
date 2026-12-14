@@ -47,3 +47,46 @@ dialog::backdrop { background: #203645cf; }
   0%, 55%, 100% { box-shadow: 0 0 0 0 transparent; }
   20% { box-shadow: 0 0 0 6px #8fb6ca66; }
 }
+
+#order-thank-you {
+  width: min(450px, calc(100% - 32px));
+  margin: auto;
+  padding: clamp(28px, 7vw, 46px) clamp(24px, 6vw, 48px);
+  background: #f9fcfd;
+  border: 1px solid var(--gold-line);
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 6px #eaf2f6, 0 18px 56px #14293640;
+  text-align: center;
+}
+.thank-you-flower {
+  display: block;
+  width: 15px;
+  aspect-ratio: 1;
+  margin: 11px auto 25px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #b68d62 0 24%, #f6fafc 27% 100%);
+  box-shadow:
+    0 -10px 0 2px #dceaf0,
+    9px -3px 0 2px #dceaf0,
+    6px 8px 0 2px #dceaf0,
+    -6px 8px 0 2px #dceaf0,
+    -9px -3px 0 2px #dceaf0;
+}
+#order-thank-you h2 {
+  padding: 0;
+  margin: 0 auto 13px;
+  max-width: 17ch;
+  font-size: clamp(1.45rem, 5vw, 1.9rem);
+  line-height: 1.22;
+}
+#thank-you-message p {
+  margin: 0 0 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+#thank-you-message strong {
+  color: var(--ink);
+}
+#order-thank-you .btn {
+  margin-top: 7px;
+}
