@@ -106,7 +106,8 @@ for (const host of document.querySelectorAll('[data-form-host]')) {
   const form = template.content.firstElementChild.cloneNode(true);
   const locationName = host.dataset.formHost;
   if (locationName === 'popup') form.querySelector('[data-note]').remove();
-  form.querySelector('[data-order-phone]').hidden = Boolean(ORDER_ENDPOINT);
+  const orderPhone = form.querySelector('[data-order-phone]');
+  if (orderPhone) orderPhone.hidden = Boolean(ORDER_ENDPOINT);
   host.append(form);
   formByLocation.set(locationName, form);
   form.querySelector('output').setAttribute('for', 'quantity-' + locationName);
