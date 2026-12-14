@@ -26,30 +26,11 @@
   object-fit: cover;
   object-position: center;
 }
-.main-photo:has(img:is([src$="/ao-dai-ben-cua-so.webp"], [src$="/cam-vong-hai-ngon.webp"])) {
-  /* Keep the same desktop height as the wider gallery photos. */
-  width: calc(100% * 0.75 / 1.12);
-  aspect-ratio: 3 / 4;
-  margin-inline: auto;
-}
-.main-photo img[src$="/ao-dai-ben-cua-so.webp"] {
-  object-position: center top;
-}
 .main-photo img[src$="/hop-ben-cua-so.webp"] {
   object-position: center 65%;
 }
-.thumbs {
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-}
 .thumbs img {
   aspect-ratio: 1;
-}
-.thumbs img[src$="/ao-dai-ben-cua-so.webp"] {
-  object-position: center 18%;
-}
-.thumbs img[src$="/cam-vong-hai-ngon.webp"] {
-  object-fit: contain;
-  background: var(--gold-wash);
 }
 .thumbs img[src$="/hop-ben-cua-so.webp"] {
   object-position: center 65%;
@@ -59,9 +40,6 @@
 }
 @media (max-width: 650px) {
   .main-photo { aspect-ratio: 4 / 5; }
-  .main-photo:has(img:is([src$="/ao-dai-ben-cua-so.webp"], [src$="/cam-vong-hai-ngon.webp"])) {
-    width: 100%;
-  }
   .thumbs { gap: 4px; }
 }
 dialog::backdrop { background: #203645cf; }
