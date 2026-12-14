@@ -1,6 +1,6 @@
 'use strict';
 
-const PRODUCT = 'Linh Mã Đón Phúc';
+const PRODUCT = 'Ngọc Phúc An';
 const UNIT_PRICE = 388000;
 const MAX_QUANTITY = 99;
 // Set to the deployed order web app's /exec URL.
