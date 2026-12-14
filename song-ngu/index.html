@@ -9,7 +9,8 @@
 <link rel="preload" href="assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css?v=song-ngu">
-<script src="app.js?v=song-ngu" defer></script>
+<script src="../order-config.js?v=1" defer></script>
+<script src="app.js?v=shared-order-1" defer></script>
 </head>
 <body id="dau-trang">
 <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -151,6 +152,7 @@
     <p class="shipping">Chưa gồm phí giao hàng nếu có.</p>
     <p class="payment-note"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>Nhận hàng, kiểm tra, ưng ý mới thanh toán.</p>
     <button class="btn btn-primary submit" type="submit">Đặt mua Thiên Lý Song Ngư</button>
+    <p class="shipping" data-order-phone hidden>Để đặt vòng trong lúc form đang cập nhật, gọi <a href="tel:0348983201">0348983201</a>.</p>
     <p class="form-status" role="status" tabindex="-1"></p>
   </form>
 </template>

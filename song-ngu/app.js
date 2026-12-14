@@ -4,8 +4,7 @@ const PRODUCT = 'Thiên Lý Song Ngư';
 const PRODUCT_ID = 'thien-ly-song-ngu';
 const UNIT_PRICE = 520000;
 const MAX_QUANTITY = 99;
-// Set to the deployed order web app's /exec URL.
-const ORDER_ENDPOINT = '';
+const ORDER_ENDPOINT = window.ANNHIEN_ORDER_ENDPOINT || '';
 const money = new Intl.NumberFormat('vi-VN', {style: 'currency', currency: 'VND'});
 const formatted = value => money.format(value).replace(/\s/g, '');
 const quantityOf = input => Math.min(MAX_QUANTITY, Math.max(1, Math.trunc(Number(input.value)) || 1));
@@ -42,7 +41,7 @@ async function submitOrder(event) {
   const status = form.querySelector('.form-status');
   const count = quantityOf(amount);
   if (!ORDER_ENDPOINT) {
-    status.textContent = 'Form trực tuyến đang cập nhật. Vui lòng gọi An Nhiên qua số 0348983201 để đặt vòng.';
+    status.textContent = 'Vui lòng gọi An Nhiên qua số 0348983201 để đặt vòng.';
     status.focus();
     return;
   }
@@ -87,7 +86,7 @@ async function submitOrder(event) {
     syncQuantity(1);
     status.textContent = 'An Nhiên đã nhận đơn. Bạn sẽ được liên hệ qua số điện thoại đã điền để xác nhận.';
   } catch {
-    status.textContent = 'Chưa xác nhận được đơn hàng. Bạn có thể bấm gửi lại.';
+    status.textContent = 'Chưa xác nhận được đơn hàng. Bạn có thể gửi lại hoặc gọi 0348983201.';
   } finally {
     orderInProgress = false;
     for (const orderForm of formByLocation.values()) orderForm.querySelector('.submit').disabled = false;
@@ -99,6 +98,7 @@ for (const host of document.querySelectorAll('[data-form-host]')) {
   const form = template.content.firstElementChild.cloneNode(true);
   const locationName = host.dataset.formHost;
   if (locationName === 'popup') form.querySelector('[data-note]').remove();
+  form.querySelector('[data-order-phone]').hidden = Boolean(ORDER_ENDPOINT);
   host.append(form);
   formByLocation.set(locationName, form);
   form.querySelector('output').setAttribute('for', 'quantity-' + locationName);
